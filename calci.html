@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi-Variable Derivative Calculator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* FLOATING SYMBOLS */
+        .symbol {
+            position: absolute;
+            font-size: 30px;
+            color: rgba(255,255,255,0.3);
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            width: 650px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            text-align: center;
+            z-index: 1;
+        }
+
+        h2 {
+            color: #11998e;
+            font-weight: 800;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+            font-size: 15px;
+        }
+
+        .options {
+            margin: 15px 0;
+        }
+
+        .options label {
+            display: inline-block;
+            margin: 5px 10px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid #11998e;
+            cursor: pointer;
+            font-weight: 600;
+            color: #11998e;
+            transition: 0.3s;
+        }
+
+        .options input {
+            display: none;
+        }
+
+        .options input:checked + label {
+            background: #11998e;
+            color: white;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #007BFF;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: left;
+            background: #e8fff6;
+            padding: 15px;
+            border-radius: 10px;
+            word-wrap: break-word;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #11998e;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Floating Symbols -->
+<div class="symbol" style="left:10%;">∑</div>
+<div class="symbol" style="left:20%; animation-delay:2s;">π</div>
+<div class="symbol" style="left:35%; animation-delay:4s;">∫</div>
+<div class="symbol" style="left:50%; animation-delay:1s;">∞</div>
+<div class="symbol" style="left:65%; animation-delay:3s;">Δ</div>
+<div class="symbol" style="left:80%; animation-delay:5s;">x²</div>
+
+<div class="container">
+    <h2>Math Derivative Calculator</h2>
+
+    <input type="text" id="expression"
+        placeholder="Example: sin(x)+x^2+y+z">
+
+    <div class="options">
+        <b>Differentiate with respect to:</b><br><br>
+
+        <input type="radio" id="x" name="var" value="x" checked>
+        <label for="x">x</label>
+
+        <input type="radio" id="y" name="var" value="y">
+        <label for="y">y</label>
+
+        <input type="radio" id="z" name="var" value="z">
+        <label for="z">z</label>
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calculate() {
+
+    const expr = document.getElementById("expression").value;
+    const variable = document.querySelector('input[name="var"]:checked').value;
+
+    try {
+
+        if (!expr.trim()) throw "Empty";
+
+        const first = math.derivative(expr, variable).toString();
+        const second = math.derivative(first, variable).toString();
+        const third = math.derivative(second, variable).toString();
+
+        document.getElementById("output").innerHTML =
+            "<span class='label'>Original Function:</span><br>" + expr +
+            "<br><br><span class='label'>1st Derivative:</span><br>" + first +
+            "<br><br><span class='label'>2nd Derivative:</span><br>" + second +
+            "<br><br><span class='label'>3rd Derivative:</span><br>" + third;
+
+    } catch (err) {
+        document.getElementById("output").innerHTML =
+            "<span style='color:red;font-weight:bold;'>Please enter valid expression!</span>";
+    }
+}
+</script>
+
+</body>
+</html>
